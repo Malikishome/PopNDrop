@@ -29,9 +29,12 @@ function jsonResponse(body: unknown, status: number) {
 }
 
 function getClientIp(req: Request): string {
+  const cfConnectingIp = req.headers.get("cf-connecting-ip");
+  if (cfConnectingIp) return cfConnectingIp.trim();
+  // Proxies append to x-forwarded-for, so the first entry is client-supplied.
   const forwardedFor = req.headers.get("x-forwarded-for");
-  if (forwardedFor) return forwardedFor.split(",")[0].trim();
-  return req.headers.get("cf-connecting-ip") ?? "unknown";
+  if (forwardedFor) return forwardedFor.split(",").pop()!.trim();
+  return "unknown";
 }
 
 function isValidEmail(value: string): boolean {
