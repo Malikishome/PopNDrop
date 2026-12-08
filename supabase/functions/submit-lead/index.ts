@@ -111,41 +111,25 @@ Deno.serve(async (req) => {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   );
 
-  const ip = getClientIp(req);
-  const now = new Date();
-  const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000).toISOString();
+  // One database call checks the limits, prunes old log rows and records this
+  // attempt atomically (migration 0004), so concurrent requests from the same
+  // IP cannot all slip past the check.
+  const { data: allowed, error: rateLimitError } = await supabase.rpc(
+    "check_and_log_submission",
+    {
+      p_ip: getClientIp(req),
+      p_max_per_hour: MAX_SUBMISSIONS_PER_HOUR,
+      p_min_gap_seconds: MIN_SECONDS_BETWEEN_SUBMISSIONS,
+    },
+  );
 
-  const { data: recentSubmissions, error: logReadError } = await supabase
-    .from("lead_submission_log")
-    .select("created_at")
-    .eq("ip", ip)
-    .gte("created_at", oneHourAgo)
-    .order("created_at", { ascending: false });
-
-  if (logReadError) {
-    console.error("Error reading lead_submission_log:", logReadError);
+  if (rateLimitError) {
+    console.error("Error checking rate limit:", rateLimitError);
     return jsonResponse({ error: "server_error" }, 500);
   }
 
-  if (recentSubmissions.length >= MAX_SUBMISSIONS_PER_HOUR) {
+  if (allowed !== true) {
     return jsonResponse({ error: "rate_limited" }, 429);
-  }
-
-  const mostRecent = recentSubmissions[0];
-  if (mostRecent) {
-    const secondsSinceLast = (now.getTime() - new Date(mostRecent.created_at).getTime()) / 1000;
-    if (secondsSinceLast < MIN_SECONDS_BETWEEN_SUBMISSIONS) {
-      return jsonResponse({ error: "rate_limited" }, 429);
-    }
-  }
-
-  const { error: logWriteError } = await supabase
-    .from("lead_submission_log")
-    .insert([{ ip }]);
-
-  if (logWriteError) {
-    console.error("Error writing lead_submission_log:", logWriteError);
-    return jsonResponse({ error: "server_error" }, 500);
   }
 
   const { error: insertError } = await supabase
