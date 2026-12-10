@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import useScrollEffect from "./useScrollEffect";
 import FloatingInput from './FloatingInput';
-import { supabase } from './supabaseClient';
+import { functions } from './supabaseClient';
 
 const SUBMIT_COOLDOWN_MS = 60_000;
 const LAST_SUBMIT_KEY = 'popndrop_last_lead_submit';
@@ -44,7 +44,7 @@ function RequestMachineForm() {
     setLoading(true);
     setErrorMsg('');
 
-    const { error } = await supabase.functions.invoke('submit-lead', {
+    const { error } = await functions.invoke('submit-lead', {
       body: {
         company_name: companyName,
         name: name,
