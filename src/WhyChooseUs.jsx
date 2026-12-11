@@ -39,11 +39,11 @@ function WhyChooseUs (){
 
     return (
         <>
-            <section id='offer' ref={ref} className={`scroll-mt-24 py-20 mx-auto m-36 font-serif text-center flex flex-col justify-center items-center transition duration-1000 ease-in ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"}`}>
+            <section id='offer' ref={ref} className={`scroll-mt-24 py-20 px-4 md:my-36 font-serif text-center flex flex-col justify-center items-center transition duration-1000 ease-in ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"}`}>
                 <h1 className='text-2xl font-bold mb-4 underline'>Services That We Offer</h1>
-                <div className="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid w-full grid-cols-1 justify-items-center gap-6 md:max-w-[49.5rem] md:grid-cols-2 lg:max-w-[75rem] lg:grid-cols-3">
                     {reason.map((reason) => (
-                        <div key={reason.id} className="w-96 bg-base-100 shadow rounded-xl transition transform hover:-translate-y-2 hover:shadow-xl hover:scale-105 hover:rounded-2xl duration-300">
+                        <div key={reason.id} className="w-full max-w-96 bg-base-100 shadow rounded-xl transition transform hover:-translate-y-2 hover:shadow-xl hover:scale-105 hover:rounded-2xl duration-300">
                             <div className="bg-white p-6">
                                 <h2 className="font-bold text-2xl">{reason.title}</h2>
                                 <p className="text-gray-600 mt-4">{reason.desc}</p>

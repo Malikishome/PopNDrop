@@ -38,14 +38,14 @@ function Locations() {
 
     return (
         <>
-        <section id="locations" ref={ref} className={`flex flex-col items-center justify-center scroll-mt-24 py-20 mx-auto transition duration-1000 ease-in ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"}`}>
+        <section id="locations" ref={ref} className={`flex flex-col items-center justify-center scroll-mt-24 py-20 px-4 mx-auto text-center transition duration-1000 ease-in ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"}`}>
             <h1 className="text-4xl font-bold mb-4">Locations</h1>
             <p className="text-xl mb-4">
                 We have locations in Orlando, Florida and the surrounding areas.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid w-full grid-cols-1 justify-items-center gap-4 md:max-w-[49rem] md:grid-cols-2 lg:max-w-[74rem] lg:grid-cols-3">
                 {spots.map((spot) => (
-                        <div key={spot.id} className="card w-96 text-white bg-base-100 shadow overflow-hidden transition transform hover:-translate-y-1 hover:shadow-xl hover:scale-105 hover:text-amber-400 duration-300 rounded-xl">
+                        <div key={spot.id} className="card w-full max-w-96 text-white bg-base-100 shadow overflow-hidden transition transform hover:-translate-y-1 hover:shadow-xl hover:scale-105 hover:text-amber-400 duration-300 rounded-xl">
                             <div className="w-full h-48 relative">
                                 <img src={spot.image} loading="lazy" className="w-full h-full object-cover" alt={spot.name} />
                                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center p-6">

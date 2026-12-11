@@ -120,7 +120,7 @@ function RequestMachineForm() {
     <section
       id="form"
       ref={ref}
-      className={`flex flex-col items-center justify-center min-h-screen px-4 py-20
+      className={`flex flex-col items-center justify-center min-h-screen scroll-mt-24 px-4 py-20
                   font-serif transition duration-1000 ease-in bg-gray-50
                   ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"}`}
     >
