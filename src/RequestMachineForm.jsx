@@ -223,6 +223,14 @@ function RequestMachineForm() {
               onChange={(e) => setMessage(e.target.value)}
               required
             />
+            <p
+              className={`text-xs text-right ${
+                message.length >= MAX_FIELD_LENGTH ? 'text-amber-500 font-semibold' : 'text-gray-500'
+              }`}
+              aria-live="polite"
+            >
+              {message.length} / {MAX_FIELD_LENGTH}
+            </p>
           </div>
 
           {/* Error */}
