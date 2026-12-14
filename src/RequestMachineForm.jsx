@@ -225,9 +225,8 @@ function RequestMachineForm() {
             />
             <p
               className={`text-xs text-right ${
-                message.length >= MAX_FIELD_LENGTH ? 'text-amber-500 font-semibold' : 'text-gray-500'
+                message.length >= MAX_FIELD_LENGTH ? 'text-amber-700 font-semibold' : 'text-gray-500'
               }`}
-              aria-live="polite"
             >
               {message.length} / {MAX_FIELD_LENGTH}
             </p>
