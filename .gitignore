@@ -35,3 +35,6 @@ blueprint/
 
 # Supabase CLI local state
 supabase/.temp
+
+# Local VS Code workspace files
+*.code-workspace
