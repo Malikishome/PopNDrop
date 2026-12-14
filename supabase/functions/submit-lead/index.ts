@@ -95,12 +95,14 @@ Deno.serve(async (req) => {
   const phone = String(payload.phone ?? "").trim();
   const reason = String(payload.reason ?? "").trim();
   const message = String(payload.message ?? "").trim();
+  const phoneDigits = phone.replace(/\D/g, "");
 
   const allowedReasons = ["request-machine", "customer-support", "partnership", "other"];
   if (
     !companyName || !name || !email || !phone || !reason ||
     !allowedReasons.includes(reason) ||
     !isValidEmail(email) ||
+    phoneDigits.length !== 10 ||
     [companyName, name, email, phone, message].some((v) => v.length > MAX_FIELD_LENGTH)
   ) {
     return jsonResponse({ error: "invalid_input" }, 400);

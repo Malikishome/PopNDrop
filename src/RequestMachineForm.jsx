@@ -5,6 +5,7 @@ import { functions } from './supabaseClient';
 
 const SUBMIT_COOLDOWN_MS = 60_000;
 const LAST_SUBMIT_KEY = 'popndrop_last_lead_submit';
+const PHONE_PATTERN = '\\(\\d{3}\\) \\d{3}-\\d{4}';
 
 function RequestMachineForm() {
   const [companyName, setCompanyName] = useState('');
@@ -20,9 +21,9 @@ function RequestMachineForm() {
   const [ref, visible] = useScrollEffect();
 
   const formatPhoneNumber = (value) => {
-    const digits = value.replace(/\D/g, '');
+    // US area codes never start with 1, so a leading 1 is a country code (autofill adds it)
+    const digits = value.replace(/\D/g, '').replace(/^1/, '');
     const trimmed = digits.slice(0, 10);
-    
 
     if (trimmed.length === 0) return '';
     if (trimmed.length < 4) return `(${trimmed}`;
@@ -177,6 +178,8 @@ function RequestMachineForm() {
                 name="phone"
                 type="tel"
                 value={phone}
+                pattern={PHONE_PATTERN}
+                title="Enter a full 10-digit phone number, like (407) 555-1234"
                 onChange={(e) => setPhone(formatPhoneNumber(e.target.value))}
                 required
 
