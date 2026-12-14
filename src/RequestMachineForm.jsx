@@ -193,10 +193,11 @@ function RequestMachineForm() {
 
           {/* Reason */}
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-gray-600 uppercase tracking-wide">
+            <label htmlFor="reason" className="text-xs font-semibold text-gray-600 uppercase tracking-wide">
               Reason for Contact
             </label>
             <select
+              id="reason"
               className={inputClass}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
@@ -212,10 +213,12 @@ function RequestMachineForm() {
 
           {/* Message */}
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-gray-600 uppercase tracking-wide">
+            <label htmlFor="message" className="text-xs font-semibold text-gray-600 uppercase tracking-wide">
               Message
             </label>
             <textarea
+              id="message"
+              aria-describedby="message-count"
               className={`${inputClass} h-32 py-3 resize-none`}
               value={message}
               maxLength={MAX_FIELD_LENGTH}
@@ -224,6 +227,7 @@ function RequestMachineForm() {
               required
             />
             <p
+              id="message-count"
               className={`text-xs text-right ${
                 message.length >= MAX_FIELD_LENGTH ? 'text-amber-700 font-semibold' : 'text-gray-500'
               }`}
