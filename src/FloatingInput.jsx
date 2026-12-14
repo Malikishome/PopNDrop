@@ -1,6 +1,6 @@
 import React from "react";
 
-function FloatingInput({ label, type = "text", name, value, onChange, required, pattern, title }) {
+function FloatingInput({ label, type = "text", name, value, onChange, required, pattern, title, maxLength }) {
     return (
         <div className="relative z-0 w-full">
             <input type={type}
@@ -11,6 +11,7 @@ function FloatingInput({ label, type = "text", name, value, onChange, required, 
                 required={required}
                 pattern={pattern}
                 title={title}
+                maxLength={maxLength}
                 className="peer w-full border border-gray-400 px-3 pt-6 pb-2 rounded-md outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-colors duration-200" />
 
                 <label 

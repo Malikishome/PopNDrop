@@ -5,6 +5,7 @@ import { functions } from './supabaseClient';
 
 const SUBMIT_COOLDOWN_MS = 60_000;
 const LAST_SUBMIT_KEY = 'popndrop_last_lead_submit';
+const MAX_FIELD_LENGTH = 1000; // submit-lead rejects longer values
 const PHONE_PATTERN = '\\(\\d{3}\\) \\d{3}-\\d{4}';
 
 function RequestMachineForm() {
@@ -146,6 +147,7 @@ function RequestMachineForm() {
               name="companyName"
               type="text"
               value={companyName}
+              maxLength={MAX_FIELD_LENGTH}
               required
               onChange={(e) => setCompanyName(e.target.value)}
             />
@@ -156,6 +158,7 @@ function RequestMachineForm() {
               name="name"
               type="text"
               value={name}
+              maxLength={MAX_FIELD_LENGTH}
               required
               onChange={(e) => setName(e.target.value)}
             />
@@ -168,6 +171,7 @@ function RequestMachineForm() {
                 name="email"
                 type="email"
                 value={email}
+                maxLength={MAX_FIELD_LENGTH}
                 required
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -214,6 +218,7 @@ function RequestMachineForm() {
             <textarea
               className={`${inputClass} h-32 py-3 resize-none`}
               value={message}
+              maxLength={MAX_FIELD_LENGTH}
               placeholder="Tell us about your location, how many machines you need, etc."
               onChange={(e) => setMessage(e.target.value)}
               required
