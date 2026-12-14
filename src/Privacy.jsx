@@ -13,7 +13,7 @@ function Privacy() {
       <main className="max-w-3xl mx-auto px-6 py-16 font-serif">
         <div className="bg-white rounded-2xl shadow-md p-8">
           <h1 className="text-3xl font-bold mb-2">Privacy Policy</h1>
-          <p className="text-sm text-gray-500 mb-6">Last updated October 17, 2026</p>
+          <p className="text-sm text-gray-500 mb-6">Last updated December 14, 2026</p>
 
           <div className="flex flex-col gap-6 text-gray-700 leading-relaxed">
             <section>
@@ -53,10 +53,16 @@ function Privacy() {
                 We collect personal information that you voluntarily provide
                 to us when you express interest in our Services or otherwise
                 contact us. This may include your name, company name, email
-                address, phone number, and contact preferences. We don't
-                collect anything else about you through this site - there
-                are no accounts, no logins, and no tracking cookies of our
-                own.
+                address, phone number, and contact preferences.
+              </p>
+              <p className="mt-3">
+                When you submit the form, we also record the IP address of
+                your device so we can limit abuse, such as repeated
+                submissions. We keep it for up to a day and delete it the
+                next time someone submits the form after that, so it can be
+                kept longer if the form goes unused. Apart from that, this
+                site has no accounts, no logins, and no tracking cookies of
+                our own.
               </p>
               <p className="mt-3">
                 We do not process sensitive personal information (such as
@@ -92,7 +98,13 @@ function Privacy() {
               <ul className="list-disc pl-6 mt-2 space-y-1">
                 <li>
                   <span className="font-semibold">Supabase</span> (Postgres
-                  database) stores your form submissions on our behalf.
+                  database) stores your form submissions, and the short-lived
+                  IP address log described above, on our behalf.
+                </li>
+                <li>
+                  <span className="font-semibold">Vercel</span> hosts the
+                  website and may process standard technical details, such as
+                  your IP address, when you load it.
                 </li>
                 <li>
                   <span className="font-semibold">EmailJS</span> delivers
