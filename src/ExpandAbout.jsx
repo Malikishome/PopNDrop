@@ -7,7 +7,7 @@ function ExpandAbout({ title, children }) {
        <div className="border-b border-gray-400">
 
         {/* This is the button that will open the content */}
-        <button className='font-semibold flex w-full justify-between items-center text-left py-3' onClick={() => setIsOpen(isOpen => !isOpen)}>
+        <button aria-expanded={isOpen} className='font-semibold flex w-full justify-between items-center text-left py-3' onClick={() => setIsOpen(isOpen => !isOpen)}>
 
             <span className="font-semibold text-lg">{title}</span>
 

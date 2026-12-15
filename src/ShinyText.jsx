@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
-import { motion, useMotionValue, useAnimationFrame, useTransform } from 'motion/react';
+import { motion, useMotionValue, useAnimationFrame, useTransform, useReducedMotion } from 'motion/react';
 
 const ShinyText = ({
   text,
@@ -15,6 +15,8 @@ const ShinyText = ({
   delay = 0
 }) => {
   const [isPaused, setIsPaused] = useState(false);
+  // Visitors who ask their device to reduce motion get the plain, still title.
+  const prefersReducedMotion = useReducedMotion();
   const progress = useMotionValue(0);
   const elapsedRef = useRef(0);
   const lastTimeRef = useRef(null);
@@ -24,7 +26,7 @@ const ShinyText = ({
   const delayDuration = delay * 1000;
 
   useAnimationFrame(time => {
-    if (disabled || isPaused) {
+    if (disabled || prefersReducedMotion || isPaused) {
       lastTimeRef.current = null;
       return;
     }
