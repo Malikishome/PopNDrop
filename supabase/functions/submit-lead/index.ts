@@ -89,6 +89,11 @@ Deno.serve(async (req) => {
     return jsonResponse({ error: "invalid_json" }, 400);
   }
 
+  // JSON `null` parses fine but has no properties to read below.
+  if (payload === null || typeof payload !== "object" || Array.isArray(payload)) {
+    return jsonResponse({ error: "invalid_input" }, 400);
+  }
+
   const companyName = String(payload.company_name ?? "").trim();
   const name = String(payload.name ?? "").trim();
   const email = String(payload.email ?? "").trim();
