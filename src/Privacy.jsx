@@ -99,7 +99,9 @@ function Privacy() {
                 <li>
                   <span className="font-semibold">Supabase</span> (Postgres
                   database) stores your form submissions, and the short-lived
-                  IP address log described above, on our behalf.
+                  IP address log described above, on our behalf. Supabase
+                  may also keep its own request logs, which can include your
+                  IP address, for a retention period set by Supabase.
                 </li>
                 <li>
                   <span className="font-semibold">Vercel</span> hosts the
