@@ -28,12 +28,34 @@ function jsonResponse(body: unknown, status: number) {
   });
 }
 
+// One IPv6 connection usually controls a whole /64, so rate limits key on
+// that prefix instead of the full address. IPv4 and anything that does not
+// parse as IPv6 are returned unchanged.
+function normalizeIp(ip: string): string {
+  if (!ip.includes(":")) return ip;
+  const addr = ip.toLowerCase().replace(/^\[|\]$/g, "").split("%")[0];
+  const mapped = addr.match(/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/);
+  if (mapped) return mapped[1];
+  const halves = addr.split("::");
+  if (halves.length > 2) return ip;
+  const head = halves[0] ? halves[0].split(":") : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
+  let groups = head;
+  if (halves.length === 2) {
+    const missing = 8 - head.length - tail.length;
+    if (missing < 1) return ip;
+    groups = [...head, ...Array(missing).fill("0"), ...tail];
+  }
+  if (groups.length !== 8 || !groups.every((g) => /^[0-9a-f]{1,4}$/.test(g))) return ip;
+  return groups.slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(":") + "::/64";
+}
+
 function getClientIp(req: Request): string {
   const cfConnectingIp = req.headers.get("cf-connecting-ip");
-  if (cfConnectingIp) return cfConnectingIp.trim();
+  if (cfConnectingIp) return normalizeIp(cfConnectingIp.trim());
   // Proxies append to x-forwarded-for, so the first entry is client-supplied.
   const forwardedFor = req.headers.get("x-forwarded-for");
-  if (forwardedFor) return forwardedFor.split(",").pop()!.trim();
+  if (forwardedFor) return normalizeIp(forwardedFor.split(",").pop()!.trim());
   return "unknown";
 }
 
