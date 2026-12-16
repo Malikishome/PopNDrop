@@ -20,19 +20,19 @@ function About() {
                 <section className="space-y-2">
                <ExpandAbout title="Locally owned &amp; operated">
                     We're a local Orlando business dedicated to building lasting relationships
-                    and delivering exceptional service to our community — not a faceless national chain.
+                    and delivering exceptional service to our community and we are not a faceless national chain.
                 </ExpandAbout>
                 <ExpandAbout title="Free installation, zero hassle">
                     We handle every aspect of machine placement and setup from start to finish.
-                    You don't lift a finger — we bring the machine, install it, and it's ready to go.
+                    You don't lift a finger, we bring the machine, install it, and it's ready to go.
                 </ExpandAbout>
                 <ExpandAbout title="Fair prices. No surprises.">
                     We're committed to offering fair, affordable pricing with no hidden fees.
-                    What we quote is what you pay — always.
+                    What we quote is what you always pay.
                 </ExpandAbout>
                 <ExpandAbout title="We handle restocking &amp; maintenance">
                     Our team regularly restocks and maintains every machine. If something breaks,
-                    we fix it — fast. You'll never deal with an empty or broken machine.
+                    we fix it fast. You'll never deal with an empty or broken machine.
                 </ExpandAbout>
                 <ExpandAbout title="What products do we carry?">
                     We stock a curated mix of snacks, beverages, and healthy options. We can also
